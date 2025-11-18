@@ -54,11 +54,11 @@ class PendaftaranBeasiswaController extends Controller
         }
 
         $jenisBeasiswaId = $validated['jenis_beasiswa_id'] ?? null;
-        $statusAjuan = 'belum diverifikasi';
+        $statusAjuan = 'terverifikasi';
         if ($jenisBeasiswaId) {
             $jenisDipilih = JenisBeasiswa::find($jenisBeasiswaId);
             if ($jenisDipilih && $ipk >= $jenisDipilih->minimal_ipk) {
-                $statusAjuan = 'terverifikasi';
+                $statusAjuan = 'belum diverifikasi';
             }
         }
 

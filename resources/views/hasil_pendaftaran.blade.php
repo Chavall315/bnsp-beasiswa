@@ -52,7 +52,7 @@
                                 {{ $pendaftaran->jenisBeasiswa?->nama ?? '-' }}
                             </td>
                             <td class="px-5 py-4">
-                                <span class="inline-flex px-3 py-1 text-xs font-semibold text-green-300 border border-green-700 rounded-full bg-green-900/40">
+                                <span class="inline-flex px-3 py-1 text-xs font-semibold border rounded-full text-amber-300 border-amber-700 bg-amber-900/40">
                                     {{ ucwords($pendaftaran->status_ajuan) }}
                                 </span>
                             </td>
@@ -77,7 +77,7 @@
                             <h3 class="text-base font-bold text-gray-100 truncate">{{ $pendaftaran->nama }}</h3>
                             <p class="text-xs text-gray-400 mt-0.5 truncate">{{ $pendaftaran->email }}</p>
                         </div>
-                        <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap ml-2 bg-green-900/40 text-green-300 border border-green-700">
+                        <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap ml-2 bg-amber-900/40 text-amber-300 border border-amber-700">
                             {{ $pendaftaran->status_ajuan }}
                         </span>
                     </div>
