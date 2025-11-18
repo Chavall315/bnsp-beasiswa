@@ -12,19 +12,14 @@ class PendaftaranBeasiswaController extends Controller
 
     public function jenisBeasiswa()
     {
-        $this->ensureJenisBeasiswa();
         $jenisBeasiswa = JenisBeasiswa::orderBy('minimal_ipk', 'desc')->get();
 
         return view('jenis_beasiswa', compact('jenisBeasiswa'));
     }
 
-    /**
-     * Menampilkan formulir pendaftaran dengan IPK yang sudah dikunci.
-     */
     public function create()
     {
-        $this->ensureJenisBeasiswa();
-        $ipk = $this->generateRandomIpk();
+        $ipk = random_int(250, 400) / 100;
         session(['ipk_value' => $ipk]);
         $jenisBeasiswa = JenisBeasiswa::orderBy('nama')->get();
 
@@ -43,7 +38,7 @@ class PendaftaranBeasiswaController extends Controller
             'semester' => ['required', 'integer', 'min:1', 'max:8'],
             'ipk' => ['required', 'numeric', 'min:0', 'max:4'],
             'jenis_beasiswa_id' => ['nullable', 'exists:jenis_beasiswa,id'],
-            'dokumen' => ['nullable', 'file', 'mimes:pdf,jpg,zip', 'max:2048'],
+            'dokumen' => ['nullable', 'file', 'mimes:pdf,jpg', 'max:2048'],
         ]);
 
         $minimal = JenisBeasiswa::min('minimal_ipk');
@@ -80,45 +75,13 @@ class PendaftaranBeasiswaController extends Controller
 
         session()->forget('ipk_value');
 
-        return redirect()->route('hasil.pendaftaran')->with('success', 'Pendaftaran berhasil dikirim.');
+        return redirect()->route('hasil.pendaftaran')->with('success', 'Beasiswa Berhasil Didaftarkan, Selamat ya!.');
     }
 
     public function hasil()
     {
-        $this->ensureJenisBeasiswa();
         $pendaftarans = Pendaftaran::with('jenisBeasiswa')->latest()->get();
 
         return view('hasil_pendaftaran', compact('pendaftarans'));
-    }
-
-    /**
-     * Membuat default jenis beasiswa jika belum ada di basis data.
-     */
-    private function ensureJenisBeasiswa(): void
-    {
-        if (JenisBeasiswa::exists()) {
-            return;
-        }
-
-        $now = now();
-        JenisBeasiswa::insert([
-            [
-                'nama' => 'Beasiswa Akademik',
-                'minimal_ipk' => 3.00,
-                'created_at' => $now,
-                'updated_at' => $now,
-            ],
-            [
-                'nama' => 'Beasiswa Non Akademik',
-                'minimal_ipk' => 3.00,
-                'created_at' => $now,
-                'updated_at' => $now,
-            ],
-        ]);
-    }
-
-    private function generateRandomIpk(): float
-    {
-        return random_int(250, 400) / 100;
     }
 }

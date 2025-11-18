@@ -13,14 +13,8 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
-    <!-- Fade + Blur Transition Style -->
+    <!-- Animasi -->
     <style>
-        .fade-blur {
-            opacity: 0;
-            filter: blur(8px);
-            transition: opacity 0.35s ease, filter 0.35s ease;
-        }
-
         .fade-in {
             opacity: 1;
             filter: blur(0px);
@@ -28,10 +22,10 @@
         }
     </style>
 </head>
-<body class="font-sans antialiased text-gray-800 bg-gray-100">
+<body class="font-sans antialiased text-gray-100 bg-gray-900">
 
     <!-- Navbar -->
-    <nav class="sticky top-0 z-50 shadow-sm bg-white/90 backdrop-blur-md">
+    <nav class="sticky top-0 z-50 shadow-sm bg-gray/90 backdrop-blur-md">
         <div class="flex justify-center max-w-6xl px-4 py-4 mx-auto">
             <div class="relative flex gap-3 md:gap-4">
 
@@ -42,21 +36,21 @@
                 <a href="{{ route('jenis.beasiswa') }}"
                    data-nav="jenis"
                    class="relative z-10 px-4 py-2 transition-colors rounded-full nav-link
-                          {{ request()->routeIs('jenis.beasiswa') ? 'text-white' : 'text-gray-700 hover:text-blue-600' }}">
+                          {{ request()->routeIs('jenis.beasiswa') ? 'text-white' : 'text-gray-100 hover:text-blue-600' }}">
                     Jenis Beasiswa
                 </a>
 
                 <a href="{{ route('pendaftaran.create') }}"
                    data-nav="formulir"
                    class="relative z-10 px-4 py-2 transition-colors rounded-full nav-link
-                          {{ request()->routeIs('pendaftaran.create') ? 'text-white' : 'text-gray-700 hover:text-blue-600' }}">
+                          {{ request()->routeIs('pendaftaran.create') ? 'text-white' : 'text-gray-100 hover:text-blue-600' }}">
                     Formulir Pendaftaran
                 </a>
 
                 <a href="{{ route('hasil.pendaftaran') }}"
                    data-nav="hasil"
                    class="relative z-10 px-4 py-2 transition-colors rounded-full nav-link
-                          {{ request()->routeIs('hasil.pendaftaran') ? 'text-white' : 'text-gray-700 hover:text-blue-600' }}">
+                          {{ request()->routeIs('hasil.pendaftaran') ? 'text-white' : 'text-gray-100 hover:text-blue-600' }}">
                     Hasil Pendaftaran
                 </a>
 
@@ -106,7 +100,6 @@
 
             // Fade-in halaman saat load
             setTimeout(() => {
-                mainContent.classList.remove('fade-blur');
                 mainContent.classList.add('fade-in');
             }, 50);
 
@@ -118,19 +111,15 @@
                     // Set link aktif sementara
                     navLinks.forEach(l => {
                         l.classList.remove('text-white');
-                        l.classList.add('text-gray-700');
+                        l.classList.add('text-gray-100');
                     });
-                    this.classList.remove('text-gray-700');
+                    this.classList.remove('text-gray-100');
                     this.classList.add('text-white');
 
-                    // Pindahkan slider
                     moveSlider(this);
 
-                    // Tambahkan efek fade-out + blur
                     mainContent.classList.remove('fade-in');
-                    mainContent.classList.add('fade-blur');
-
-                    // Pindah halaman setelah animasi
+                    
                     setTimeout(() => {
                         window.location.href = targetUrl;
                     }, 350);
